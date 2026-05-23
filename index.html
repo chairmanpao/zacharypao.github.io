@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zachary Pao - Data Science Portfolio</title>
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=IBM+Plex+Mono:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F8F6EF;
+    --ink: #171A1C;
+    --ink2: #515A5F;
+    --ink3: #8B9499;
+    --paper: #FFFFFF;
+    --accent: #990000;
+    --accent2: #B8860B;
+    --accent3: #1D4ED8;
+    --rule: rgba(23,26,28,0.13);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(248,246,239,0.84);
+    border-bottom: 1px solid rgba(23,26,28,0.06);
+    backdrop-filter: blur(18px);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink2);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink2);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    align-items: end;
+    gap: 4rem;
+    padding: 7rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  canvas#scatter {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 58%;
+    height: 100%;
+    opacity: 0.48;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 2;
+    padding-bottom: 2rem;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink3);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--ink3);
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.6rem, 7.3vw, 7rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-stat-num {
+    font-family: var(--mono);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--rule);
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+
+  .hero-cta:hover { opacity: 0.55; }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .portrait-wrap {
+    width: min(100%, 380px);
+    aspect-ratio: 1;
+    justify-self: end;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    overflow: hidden;
+  }
+
+  .portrait-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(0.08) contrast(1.04);
+  }
+
+  .hero-note {
+    justify-self: end;
+    width: min(100%, 380px);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.9rem 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  section { padding: 7rem 4rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink3);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 5fr 3fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-body {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .about-body p + p { margin-top: 1.5rem; }
+
+  .stack-row {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--rule);
+  }
+
+  .stack-item {
+    display: grid;
+    grid-template-columns: 1fr 90px auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .stack-name { color: var(--ink); }
+
+  .stack-bar-wrap {
+    height: 2px;
+    background: var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .stack-bar {
+    height: 100%;
+    background: var(--ink);
+    border-radius: 2px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.8s cubic-bezier(0.23,1,0.32,1);
+  }
+
+  .stack-pct {
+    color: var(--ink3);
+    font-size: 10px;
+    justify-self: end;
+  }
+
+  .projects { padding-left: 0; padding-right: 0; }
+
+  .projects .section-header { margin-left: 4rem; margin-right: 4rem; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-card {
+    padding: 2.25rem;
+    border: 1px solid var(--rule);
+    position: relative;
+    transition: background 0.25s, transform 0.25s;
+    margin: -1px -1px 0 0;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-card:hover {
+    background: rgba(23,26,28,0.03);
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-id {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink3);
+    letter-spacing: 0.1em;
+  }
+
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border: 1px solid var(--rule);
+    color: var(--ink2);
+    border-radius: 2px;
+  }
+
+  .project-tag.cloud { border-color: var(--accent); color: var(--accent); }
+  .project-tag.data { border-color: var(--accent2); color: var(--accent2); }
+  .project-tag.sports { border-color: #7C3AED; color: #7C3AED; }
+  .project-tag.systems { border-color: var(--accent3); color: var(--accent3); }
+  .project-tag.rec { border-color: #DB2777; color: #DB2777; }
+  .project-tag.sql { border-color: #475569; color: #475569; }
+
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--ink2);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    margin-top: auto;
+  }
+
+  .project-stack {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .project-stack span {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink3);
+    letter-spacing: 0.06em;
+  }
+
+  .project-stack span + span::before {
+    content: '/';
+    margin-right: 0.5rem;
+    color: var(--rule);
+  }
+
+  .project-links {
+    display: flex;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .project-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--ink2);
+    transition: color 0.2s;
+  }
+
+  .project-links a:hover { color: var(--accent); }
+
+  .project-sparkline {
+    width: 120px;
+    height: 32px;
+    margin-bottom: 1rem;
+  }
+
+  .contact {
+    background: var(--ink);
+    color: var(--bg);
+    padding-top: 5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .contact .section-title { color: var(--bg); }
+  .contact .section-num { color: rgba(247,248,242,0.45); }
+  .contact .section-header {
+    border-bottom-color: rgba(247,248,242,0.15);
+    margin-bottom: 2.25rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.8fr) minmax(420px, 1fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-body {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(247,248,242,0.74);
+    max-width: 560px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-link {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) 18px;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid rgba(247,248,242,0.12);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .contact-link:hover { opacity: 0.65; }
+
+  .contact-link-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+  }
+
+  .contact-link-handle {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(247,248,242,0.55);
+    overflow-wrap: anywhere;
+  }
+
+  .contact-link-arrow {
+    color: rgba(247,248,242,0.35);
+    font-size: 18px;
+    text-align: right;
+  }
+
+  footer {
+    background: var(--ink);
+    padding: 2rem 4rem;
+    border-top: 1px solid rgba(247,248,242,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: rgba(247,248,242,0.34);
+    letter-spacing: 0.1em;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding: 6.5rem 1.25rem 3rem;
+      min-height: auto;
+    }
+    canvas#scatter { width: 100%; opacity: 0.18; }
+    .portrait-wrap,
+    .hero-note { justify-self: start; width: min(100%, 320px); }
+    section { padding: 4.5rem 1.25rem; }
+    .projects .section-header { margin-left: 1.25rem; margin-right: 1.25rem; }
+    .about-grid,
+    .projects-grid,
+    .contact-grid { grid-template-columns: 1fr; }
+    .about-grid { gap: 3rem; }
+    .project-footer { align-items: flex-start; flex-direction: column; }
+    footer {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.5rem 1.25rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .nav-logo { font-size: 10px; }
+    .nav-links a { font-size: 10px; }
+    .hero-name { font-size: clamp(3.2rem, 18vw, 4.6rem); }
+    .hero-meta { gap: 1rem; }
+    .hero-divider { display: none; }
+    .section-header { margin-bottom: 2.5rem; }
+    .about-body { font-size: 1.2rem; }
+    .stack-item { grid-template-columns: 1fr; gap: 0.45rem; }
+    .stack-pct { justify-self: start; }
+    .contact-link { grid-template-columns: 1fr 18px; }
+    .contact-link-name { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#home">Zachary Pao</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <canvas id="scatter" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <div class="hero-label">USC Data Science / Analytics / Cloud</div>
+    <h1 class="hero-name">
+      Zachary<br><em>Pao</em>
+    </h1>
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="6">0</span>
+        <span class="hero-stat-label">Projects</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="8">0</span>
+        <span class="hero-stat-label">Core Tools</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="2026">0</span>
+        <span class="hero-stat-label">Portfolio</span>
+      </div>
+    </div>
+    <a href="#projects" class="hero-cta">View work -></a>
+  </div>
+  <div class="hero-visual reveal reveal-delay-1">
+    <div class="portrait-wrap">
+      <img src="https://avatars.githubusercontent.com/u/132321180?v=4" alt="Zachary Pao GitHub profile photo">
+    </div>
+    <div class="hero-note">
+      <span>USC</span>
+      <span>@chairmanpao</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-body reveal reveal-delay-1">
+      <p>I'm Zachary Pao, a data science student at the University of Southern California interested in the full path from raw information to useful judgment. I like projects where the technical work has to stay connected to a real question.</p>
+      <p>My work has touched cloud data engineering, sentiment analysis, recommendation systems, NBA data, neighborhood change, and systems programming. At USC, I am especially interested in building pipelines and models that are clear enough for other people to trust and use.</p>
+      <p>Right now I am shaping this portfolio around practical data work in a Los Angeles context: clean analysis, thoughtful visualization, and tools that make messy information easier to reason about.</p>
+    </div>
+    <div class="about-aside reveal reveal-delay-2">
+      <div class="stack-row">
+        <div class="stack-item">
+          <span class="stack-name">Python</span>
+          <div class="stack-bar-wrap"><div class="stack-bar" data-width="0.88"></div></div>
+          <span class="stack-pct">Analysis</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">Azure</span>
+          <div class="stack-bar-wrap"><div class="stack-bar" data-width="0.78"></div></div>
+          <span class="stack-pct">Pipelines</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">SQL</span>
+          <div class="stack-bar-wrap"><div class="stack-bar" data-width="0.74"></div></div>
+          <span class="stack-pct">Querying</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">Power BI</span>
+          <div class="stack-bar-wrap"><div class="stack-bar" data-width="0.7"></div></div>
+          <span class="stack-pct">Dashboards</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">Machine Learning</span>
+          <div class="stack-bar-wrap"><div class="stack-bar" data-width="0.72"></div></div>
+          <span class="stack-pct">Modeling</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">Rust</span>
+          <div class="stack-bar-wrap"><div class="stack-bar" data-width="0.5"></div></div>
+          <span class="stack-pct">Systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Selected Work</h2>
+  </div>
+  <div class="projects-grid">
+    <article class="project-card reveal reveal-delay-1">
+      <div class="project-meta">
+        <span class="project-id">P-001</span>
+        <span class="project-tag cloud">Cloud</span>
+      </div>
+      <canvas class="project-sparkline" id="spark1" width="240" height="64"></canvas>
+      <h3 class="project-title">Surfaced Sentiment Signals Behind Market Volatility</h3>
+      <p class="project-desc">Connected Reddit discussion and stock-price data in an Azure pipeline to test whether online sentiment aligned with short-term market movement and volatility.</p>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span>Azure</span><span>Databricks</span><span>Power BI</span><span>LLMs</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/chairmanpao/DS598Team7" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal reveal-delay-2">
+      <div class="project-meta">
+        <span class="project-id">P-002</span>
+        <span class="project-tag data">Data</span>
+      </div>
+      <canvas class="project-sparkline" id="spark2" width="240" height="64"></canvas>
+      <h3 class="project-title">Turned Pollution Feeds Into Analysis-Ready Data</h3>
+      <p class="project-desc">Structured an air-pollution dataflow so raw environmental records could be transformed, reused, and analyzed through a cleaner cloud-oriented workflow.</p>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span>Dataflow</span><span>JSON</span><span>ETL</span><span>Analytics</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/chairmanpao/DS598-zpao-hw" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal reveal-delay-1">
+      <div class="project-meta">
+        <span class="project-id">P-003</span>
+        <span class="project-tag rec">RecSys</span>
+      </div>
+      <canvas class="project-sparkline" id="spark3" width="240" height="64"></canvas>
+      <h3 class="project-title">Matched Yelp Reviewers With Better Local Picks</h3>
+      <p class="project-desc">Used Yelp review patterns to rank recommendations, focusing on similarity signals, rating behavior, and evaluation that makes local suggestions feel more relevant.</p>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Evaluation</span>
+        </div>
+        <div class="project-links">
+          <a href="#contact">Details</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal reveal-delay-2">
+      <div class="project-meta">
+        <span class="project-id">P-004</span>
+        <span class="project-tag sql">SQL</span>
+      </div>
+      <canvas class="project-sparkline" id="spark4" width="240" height="64"></canvas>
+      <h3 class="project-title">Queried NBA Data to Compare Player Impact</h3>
+      <p class="project-desc">Built SQL workflows around basketball data, using joins, CTEs, aggregations, and window functions to compare players, teams, and performance patterns across seasons.</p>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span>SQL</span><span>Joins</span><span>CTEs</span><span>Window Functions</span>
+        </div>
+        <div class="project-links">
+          <a href="#contact">Details</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal reveal-delay-2">
+      <div class="project-meta">
+        <span class="project-id">P-005</span>
+        <span class="project-tag sports">Sports</span>
+      </div>
+      <canvas class="project-sparkline" id="spark5" width="240" height="64"></canvas>
+      <h3 class="project-title">Measured Performance Where Context Changes the Story</h3>
+      <p class="project-desc">Analyzed sports data with attention to performance, context, and uncertainty, building toward insights that go beyond box-score summaries.</p>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span>Python</span><span>Statistics</span><span>Visualization</span><span>Sports</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/chairmanpao/Sports-Projects" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project-card reveal reveal-delay-1">
+      <div class="project-meta">
+        <span class="project-id">P-006</span>
+        <span class="project-tag systems">Systems</span>
+      </div>
+      <canvas class="project-sparkline" id="spark6" width="240" height="64"></canvas>
+      <h3 class="project-title">Mapped Gentrification Across Changing Neighborhoods</h3>
+      <p class="project-desc">Used Rust to explore neighborhood-level change, connecting systems programming practice with analysis of gentrification patterns across different communities.</p>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span>Rust</span><span>Neighborhood Data</span><span>Mapping</span><span>Analysis</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/chairmanpao/Rust-Project" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Let's Talk</h2>
+  </div>
+  <div class="contact-grid">
+    <p class="contact-body reveal reveal-delay-1">
+      I am open to data science internships, USC project collaborations, and conversations about analytics problems that need both technical care and practical judgment.
+    </p>
+    <div class="contact-links reveal reveal-delay-2">
+      <a href="mailto:zpao@usc.edu" class="contact-link">
+        <span class="contact-link-name">Email</span>
+        <span class="contact-link-handle">zpao@usc.edu</span>
+        <span class="contact-link-arrow">-></span>
+      </a>
+      <a href="https://github.com/chairmanpao" target="_blank" rel="noreferrer" class="contact-link">
+        <span class="contact-link-name">GitHub</span>
+        <span class="contact-link-handle">github.com/chairmanpao</span>
+        <span class="contact-link-arrow">-></span>
+      </a>
+      <a href="https://github.com/chairmanpao/DS598Team7" target="_blank" rel="noreferrer" class="contact-link">
+        <span class="contact-link-name">DS598</span>
+        <span class="contact-link-handle">sentiment and market trends project</span>
+        <span class="contact-link-arrow">-></span>
+      </a>
+      <a href="zachary-pao-resume.pdf" target="_blank" class="contact-link">
+        <span class="contact-link-name">Resume</span>
+        <span class="contact-link-handle">zachary-pao-resume.pdf</span>
+        <span class="contact-link-arrow">-></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Zachary Pao</p>
+  <p>Built with signal. Minimal noise.</p>
+</footer>
+
+<script>
+(function() {
+  const canvas = document.getElementById('scatter');
+  const ctx = canvas.getContext('2d');
+  let W = 0;
+  let H = 0;
+  let points = [];
+  let frame = 0;
+
+  const CLUSTERS = [
+    { cx: 0.28, cy: 0.36, spread: 0.18, n: 30 },
+    { cx: 0.66, cy: 0.56, spread: 0.14, n: 24 },
+    { cx: 0.51, cy: 0.2, spread: 0.1, n: 18 }
+  ];
+
+  function resize() {
+    W = canvas.offsetWidth;
+    H = canvas.offsetHeight;
+    canvas.width = W * window.devicePixelRatio;
+    canvas.height = H * window.devicePixelRatio;
+    ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    buildPoints();
+  }
+
+  function rand(mean, spread) {
+    return mean + (Math.random() - 0.5) * 2 * spread;
+  }
+
+  function buildPoints() {
+    points = [];
+    CLUSTERS.forEach(cluster => {
+      for (let i = 0; i < cluster.n; i += 1) {
+        points.push({
+          ox: rand(cluster.cx, cluster.spread) * W,
+          oy: rand(cluster.cy, cluster.spread) * H,
+          r: 1.5 + Math.random() * 2.5,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    });
+  }
+
+  function drawAxes() {
+    const pad = 40;
+    const ticks = 5;
+    ctx.strokeStyle = 'rgba(23,26,28,0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad, pad);
+    ctx.lineTo(pad, H - pad);
+    ctx.moveTo(pad, H - pad);
+    ctx.lineTo(W - pad, H - pad);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(23,26,28,0.2)';
+    ctx.font = '9px "IBM Plex Mono"';
+    for (let i = 0; i <= ticks; i += 1) {
+      const x = pad + ((W - pad * 2) / ticks) * i;
+      const y = H - pad - ((H - pad * 2) / ticks) * i;
+      ctx.beginPath();
+      ctx.moveTo(x, H - pad);
+      ctx.lineTo(x, H - pad + 4);
+      ctx.moveTo(pad, y);
+      ctx.lineTo(pad - 4, y);
+      ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(23,26,28,0.18)';
+    ctx.fillText('feature_1', W / 2, H - 12);
+    ctx.save();
+    ctx.translate(12, H / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText('feature_2', 0, 0);
+    ctx.restore();
+  }
+
+  function drawRegressionLine() {
+    ctx.strokeStyle = 'rgba(29,78,216,0.22)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    ctx.moveTo(50, H - 60);
+    ctx.lineTo(W - 60, 70);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    drawAxes();
+    drawRegressionLine();
+    frame += 1;
+
+    points.forEach(point => {
+      const x = point.ox + Math.sin(frame * 0.008 + point.phase) * 6;
+      const y = point.oy + Math.cos(frame * 0.006 + point.phase) * 5;
+      const alpha = 0.33 + 0.2 * Math.sin(frame * 0.015 + point.phase);
+      ctx.beginPath();
+      ctx.arc(x, y, point.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(23,26,28,${alpha})`;
+      ctx.fill();
+    });
+
+    const cluster = CLUSTERS[1];
+    ctx.strokeStyle = 'rgba(15,118,110,0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cluster.cx * W, cluster.cy * H, cluster.spread * Math.min(W, H) * 0.85, 0, Math.PI * 2);
+    ctx.stroke();
+
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  animate();
+})();
+
+function countUp(el, target, duration) {
+  let start = null;
+  function step(timestamp) {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(ease * target);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = parseInt(el.dataset.count, 10);
+  setTimeout(() => countUp(el, target, 1200), 350);
+});
+
+function drawSparkline(id, data, color) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+
+  const ratio = window.devicePixelRatio || 1;
+  const width = canvas.width / ratio || 120;
+  const height = canvas.height / ratio || 32;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const range = max - min || 1;
+  const xStep = width / (data.length - 1);
+
+  ctx.beginPath();
+  data.forEach((value, index) => {
+    const x = index * xStep;
+    const y = height - ((value - min) / range) * height * 0.76 - height * 0.12;
+    if (index === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.lineTo(width, height);
+  ctx.lineTo(0, height);
+  ctx.closePath();
+  ctx.fillStyle = color.replace('rgb', 'rgba').replace(')', ',0.09)');
+  ctx.fill();
+}
+
+const sparkData = [
+  ['spark1', [2, 5, 3, 8, 6, 9, 7, 11, 10, 14, 12, 15], 'rgb(29,78,216)'],
+  ['spark2', [4, 3, 6, 5, 8, 7, 9, 8, 11, 10, 13, 12], 'rgb(15,118,110)'],
+  ['spark3', [3, 4, 7, 6, 9, 11, 10, 13, 15, 14, 17, 19], 'rgb(219,39,119)'],
+  ['spark4', [7, 7, 8, 10, 9, 12, 12, 15, 16, 18, 19, 21], 'rgb(71,85,105)'],
+  ['spark5', [8, 6, 9, 5, 7, 10, 8, 12, 11, 14, 13, 16], 'rgb(124,58,237)'],
+  ['spark6', [1, 4, 3, 7, 5, 9, 8, 10, 9, 12, 11, 14], 'rgb(185,28,28)']
+];
+
+sparkData.forEach(args => drawSparkline(...args));
+window.addEventListener('resize', () => sparkData.forEach(args => drawSparkline(...args)));
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.stack-bar').forEach(bar => {
+        bar.style.transform = `scaleX(${bar.dataset.width})`;
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+const aside = document.querySelector('.about-aside');
+if (aside) barObserver.observe(aside);
+</script>
+</body>
+</html>
